@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Scan NF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <div class="logo" id="logoIcon"></div>
+  <h1>Scan NF</h1>
+  <p class="sub">Masukkan kode lokasi untuk mulai memindai.</p>
+  <input id="locInput" class="field" placeholder="Kode Lokasi" autocomplete="off" autocapitalize="characters">
+  <p id="loginErr" class="err" hidden></p>
+  <button id="loginBtn" class="btn primary wide">Masuk</button>
+</section>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <h1 class="title">Scan NF</h1>
+    <div class="tools">
+      <div class="pill" id="pill"><span class="p-hadir" id="nHadir">0</span><span class="p-belum" id="nBelum">0</span></div>
+      <div class="pop-wrap">
+        <button class="ib" id="camBtn" aria-label="Pengaturan kamera"></button>
+        <div class="pop" id="camPop" hidden>
+          <label class="sw"><span>Kamera depan</span><input type="checkbox" id="camFront"><i></i></label>
+          <button class="btn primary wide" id="camSave">Simpan Pengaturan</button>
+          <button class="btn ghost wide" id="exportBtn">Ekspor log.json</button>
+          <button class="btn ghost wide" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+      <button class="ib" id="themeBtn" aria-label="Mode terang/gelap"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewScan" class="scan-view">
+      <div class="scan-box">
+        <video id="video" playsinline muted></video>
+        <div class="frame"></div>
+        <div class="cam-msg" id="camMsg" hidden>
+          <p id="camMsgTxt"></p>
+          <button class="btn primary" id="camRetry">Buka kamera</button>
+        </div>
+      </div>
+      <p class="hint">Arahkan QR siswa ke dalam kotak</p>
+    </section>
+    <section id="viewList" class="list-view" hidden>
+      <div class="recap" id="recap"></div>
+      <div class="filters" id="filters"></div>
+      <div class="rows" id="rows"></div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="btn primary scan-btn" id="tabScan"></button>
+    <div class="seg" id="seg"><button data-m="hadir">Hadir</button><button data-m="belum">Belum</button></div>
+  </nav>
+</div>
+<div id="modal" class="modal" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
